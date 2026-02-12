@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Prompt Portfolio</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <h1 class="logo">THOBEJANE KHUTSO</h1>
+        <nav class="nav">
+          <ul class="nav-list">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="characters.html">Characters Details</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <div class="profile">
+          <img src="images/bl.jpg" alt="avatar" class="avatar" />
+          <div class="profile-info">
+            <h2>THOBEJANE KHUTSO</h2>
+            <p class="role">Web Developer</p>
+            <p class="summary">I am a web developer with a passion for building functional and visually appealing websites. I work with modern web technologies to develop, maintain, and improve web applications that meet user and business needs.</p>
+          </div>
+        </div>
+        <div class="actions">
+          <input id="search" placeholder="Search prompts or tags..." />
+          <select id="category-filter">
+            <option value="all">All categories</option>
+            <option value="writing">Writing</option>
+            <option value="code">Code</option>
+            <option value="design">Design</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="prompt-grid" id="prompt-grid">
+        <article class="prompt-card" data-category="writing">
+          <h3 class="prompt-title">The Design of the website</h3>
+          <div class="prompt-body">Well functional website with modern design and graphic, easy to use and operate user or business in need.</div>
+          <div class="prompt-meta">I work on HTML and CSS</div>
+          <div class="prompt-actions">
+            <button class="copy-btn">Copy</button>
+            <button class="use-btn">Use</button>
+          </div>
+        </article>
+
+        <article class="prompt-card" data-category="code">
+          <h3 class="prompt-title">Refactor Request (JavaScript)</h3>
+          <div class="prompt-body">Refactor this function for readability and performance, and explain the changes step-by-step.</div>
+          <div class="prompt-meta">Tags: javascript, refactor, explain</div>
+          <div class="prompt-actions">
+            <button class="copy-btn">Copy</button>
+            <button class="use-btn">Use</button>
+          </div>
+        </article>
+
+        <article class="prompt-card" data-category="design">
+          <h3 class="prompt-title">Logo Concepts</h3>
+          <div class="prompt-body">Generate five distinct logo concept descriptions for a modern tech startup focused on sustainable energy.</div>
+          <div class="prompt-meta">Tags: branding, logo, creative</div>
+          <div class="prompt-actions">
+            <button class="copy-btn">Copy</button>
+            <button class="use-btn">Use</button>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">© <span id="year"></span> Your Name — Prompt Portfolio</div>
+    </footer>
+
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      function copyText(text) {
+        navigator.clipboard?.writeText(text).then(()=>{
+          alert('Prompt copied to clipboard');
+        }, ()=>{
+          alert('Copy failed');
+        });
+      }
+
+      document.querySelectorAll('.copy-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          const card = e.target.closest('.prompt-card');
+          const txt = card.querySelector('.prompt-body').textContent.trim();
+          copyText(txt);
+        });
+      });
+
+      const search = document.getElementById('search');
+      const category = document.getElementById('category-filter');
+
+      function applyFilters() {
+        const q = search.value.toLowerCase();
+        const cat = category.value;
+        document.querySelectorAll('.prompt-card').forEach((card) => {
+          const text = (card.textContent || '').toLowerCase();
+          const matchesQ = !q || text.includes(q);
+          const matchesCat = cat === 'all' || card.dataset.category === cat;
+          card.style.display = (matchesQ && matchesCat) ? '' : 'none';
+        });
+      }
+
+      search.addEventListener('input', applyFilters);
+      category.addEventListener('change', applyFilters);
+    </script>
+  </body>
+</html>
